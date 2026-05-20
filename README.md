@@ -1,42 +1,69 @@
 # Приложение 20-01 — телефонный справочник
 
-Express HTTP-сервер на порту **3000** (или `process.env.PORT` на Heroku).
+Express + Handlebars. Порт задаётся переменной `PORT` (на [Render](https://render.com) — автоматически), локально по умолчанию **3000**.
 
-## Запуск
+## Локальный запуск
 
 ```bash
 npm install
 npm start
 ```
 
-Откройте в браузере: http://localhost:3000/
+http://localhost:3000/
 
-> Если порт 3000 занят (например, лабой 19), остановите другой процесс или задайте `PORT=3001`.
+## Деплой на Render (задание 03)
 
-## Структура
+### 1. Репозиторий на GitHub
 
-- `app.js` — маршруты GET/POST
-- `phonebook.json` — данные справочника (в корне приложения)
-- `views/` — шаблоны Handlebars (layout, partial, формы)
-- `public/` — статические CSS и JS
-
-## Heroku (задание 03)
-
-1. Установите [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli).
-2. В каталоге `20-01`:
+В папке `20-01`:
 
 ```bash
-heroku login
-heroku create
-git init
 git add .
-git commit -m "Lab 20-01 phonebook"
-heroku git:remote -a <имя-приложения>
-git push heroku master
+git commit -m "Lab 20-01 for Render"
 ```
 
-Heroku сам задаёт `PORT`; `Procfile` уже содержит `web: node app.js`.
+Создайте репозиторий на GitHub и выполните:
 
-## Ответы на вопросы (задание 04)
+```bash
+git remote add origin https://github.com/<ваш-логин>/<имя-репо>.git
+git branch -M main
+git push -u origin main
+```
 
-См. файл `../Задание_04_ответы.md` в родительской папке.
+### 2. Сервис на Render
+
+1. [dashboard.render.com](https://dashboard.render.com) → **New +** → **Web Service**
+2. Подключите GitHub-репозиторий с этим проектом
+3. Параметры (часто подставятся из `render.yaml`):
+   - **Root Directory** — оставить пустым, если репозиторий = только `20-01`; если весь репо — указать `20-01`
+   - **Runtime:** Node
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+4. **Create Web Service** → дождаться Deploy
+
+Готовый URL: `https://<имя-сервиса>.onrender.com`
+
+### 3. Обновление после правок
+
+```bash
+git add .
+git commit -m "update"
+git push
+```
+
+Render пересоберёт приложение сам.
+
+## Файлы проекта
+
+| Файл / папка | Назначение |
+|--------------|------------|
+| `app.js` | Сервер и маршруты |
+| `phonebook.json` | Данные справочника |
+| `package.json` | Зависимости и `npm start` |
+| `render.yaml` | Настройки деплоя Render |
+| `views/` | Шаблоны `.hbs` |
+| `public/` | CSS, JS |
+
+## Задание 04
+
+Ответы на вопросы: `../Задание_04_ответы.md`

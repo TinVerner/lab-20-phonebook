@@ -4,7 +4,7 @@ const path = require('path');
 const fs = require('fs/promises');
 
 const app = express();
-const PORT = process.env.PORT || 8080;
+const PORT = process.env.PORT || 3000;
 const DATA_FILE = path.join(__dirname, 'phonebook.json');
 const PHONE_REGEX = /^\+375\d{9}$/;
 
