@@ -1,0 +1,11 @@
+<section class="entry-list">
+  {{#each entries}}
+    {{#if ../rowsDisabled}}
+      <a class="entry-row disabled" href="#" tabindex="-1" aria-disabled="true">{{line}}</a>
+    {{else}}
+      <a class="entry-row" href="/Update?id={{id}}">{{line}}</a>
+    {{/if}}
+  {{else}}
+    <p class="empty">Справочник пуст</p>
+  {{/each}}
+</section>

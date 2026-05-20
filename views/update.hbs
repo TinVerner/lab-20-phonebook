@@ -1,0 +1,43 @@
+{{> entry-rows}}
+
+<form class="editor-form" id="update-form" action="/Update" method="post">
+  <input type="hidden" name="id" value="{{selectedId}}">
+
+  <label for="name">ФИО</label>
+  <input
+    id="name"
+    name="name"
+    type="text"
+    value="{{selectedName}}"
+    required
+    autocomplete="off"
+    data-original="{{selectedName}}"
+  >
+
+  <label for="phone">Телефон</label>
+  <input
+    id="phone"
+    name="phone"
+    type="tel"
+    value="{{selectedPhone}}"
+    required
+    autocomplete="off"
+    placeholder="{{phonePlaceholder}}"
+    pattern="{{phonePattern}}"
+    title="Формат: +375 и 9 цифр, например +375334567890"
+    data-original="{{selectedPhone}}"
+  >
+
+  <button class="btn btn-primary" type="submit">Изменить</button>
+</form>
+
+<form class="delete-form" id="delete-form" action="/Delete" method="post">
+  <input type="hidden" name="id" value="{{selectedId}}">
+  <button class="btn btn-danger" id="delete-btn" type="submit">Удалить</button>
+</form>
+
+<p class="hint">Телефон: <code>+375</code> и 9 цифр (например <code>+375334567890</code>)</p>
+
+<div class="actions">
+  {{{refuseButton}}}
+</div>
